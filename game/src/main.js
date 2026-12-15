@@ -6,6 +6,11 @@ import { Game, W, H } from './game.js';
 import { render } from './render.js';
 
 const canvas = document.getElementById('game');
+// Taps are guesses: keep the browser from turning a quick second tap
+// into a scroll, a double-tap zoom, or a text selection mid-round.
+canvas.style.touchAction = 'none';
+canvas.style.userSelect = 'none';
+canvas.style.webkitUserSelect = 'none';
 const ctx = canvas.getContext('2d');
 const game = new Game();
 
@@ -39,6 +44,8 @@ if (shot) {
   });
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') e.preventDefault();
+    // Holding a key down should count once, not as a stream of guesses.
+    if (e.repeat) return;
     game.key(e.code);
   });
 }
